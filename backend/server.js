@@ -29,6 +29,9 @@ function publicUser(user) {
 app.use(cors());
 app.use(express.json()); // Parses application/json body
 
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../frontend')));
+
 // ==========================================
 // 2. DATABASE CONNECTION
 // ==========================================
@@ -37,9 +40,14 @@ mongoose.connect(MONGO_URI)
   .catch((err) => console.error('MongoDB connection error:', err));
 
 
+const tripRoutes = require('./routes/tripRoutes');
+
 // ==========================================
 // 4. API ROUTES
 // ==========================================
+
+// Mount Trip Routes
+app.use('/api/trips', tripRoutes);
 
 // Route: Sign-Up (Create Account)
 app.post('/api/signup', async (req, res) => {
