@@ -86,6 +86,53 @@
 		document.querySelector('#topbar-toggle').setAttribute('aria-expanded', 'false');
 	}
 
+	async function fetchAndRenderTrips() {
+		try {
+			const userRaw = window.localStorage.getItem('gt_user');
+			if (!userRaw) {
+				window.location.href = '../pages/login.html';
+				return;
+			}
+			const user = JSON.parse(userRaw);
+			
+			// Display user details in sidebar
+			document.querySelector('#user-name').textContent = `${user.firstName} ${user.lastName}`.trim();
+			document.querySelector('#user-avatar').textContent = user.firstName.charAt(0).toUpperCase();
+
+			const hostname = window.location.hostname || 'localhost';
+			const response = await fetch(`http://${hostname}:5000/api/trips/user/${user.id}`);
+			const result = await response.json();
+			
+			if (!response.ok || !result.success) {
+				throw new Error(result.message || 'Failed to fetch trips');
+			}
+
+			// Clear existing trips array (if any) and push fetched ones
+			existingTrips.length = 0;
+			
+			// Map database fields to the fields expected by the UI renderer
+			result.trips.forEach(t => {
+				existingTrips.push({
+					id: t._id,
+					trip_name: t.tripName,
+					destination: t.destination,
+					start_date: t.startDate.split('T')[0],
+					end_date: t.endDate.split('T')[0],
+					budget: t.cost,
+					// Basic logic for ongoing vs upcoming based on start date
+					status: new Date(t.startDate) <= new Date() && new Date(t.endDate) >= new Date() ? 'ongoing' : 
+							new Date(t.endDate) < new Date() ? 'completed' : 'upcoming'
+				});
+			});
+
+			renderTrips();
+		} catch (error) {
+			console.error('Error loading trips:', error);
+			showToast('Unable to load your trips from the server.');
+			renderTrips(); // Render empty state
+		}
+	}
+
 	document.querySelector('#sidebar-toggle').addEventListener('click', () => appShell.classList.toggle('is-collapsed'));
 	document.querySelector('#topbar-toggle').addEventListener('click', () => {
 		appShell.classList.toggle('nav-open');
@@ -93,6 +140,8 @@
 	});
 	document.querySelector('#sidebar-scrim').addEventListener('click', closeMobileNav);
 	document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobileNav(); });
-	document.querySelector('.trips-view').addEventListener('click', (event) => { const tripButton = event.target.closest('[data-trip-id]'); const placeholder = event.target.closest('[data-placeholder-action]'); if (tripButton) showToast('Trip itinerary viewing will connect to the Odoo API.'); if (placeholder) showToast(`${placeholder.dataset.placeholderAction} will connect to the Odoo API.`); });
-	renderTrips();
-	})();
+	document.querySelector('.trips-view').addEventListener('click', (event) => { const tripButton = event.target.closest('[data-trip-id]'); const placeholder = event.target.closest('[data-placeholder-action]'); if (tripButton) showToast('Trip itinerary viewing will connect to the API.'); if (placeholder) showToast(`${placeholder.dataset.placeholderAction} feature coming soon.`); });
+	
+	// Start fetching trips
+	fetchAndRenderTrips();
+})();
