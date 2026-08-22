@@ -227,13 +227,43 @@
 		`;
 	}
 
-	function renderTrips() {
+	async function renderTrips() {
 		let trips = [];
-		try { trips = JSON.parse(window.localStorage.getItem(TRIPS_KEY) || '[]'); } catch (err) { trips = []; }
-		if (!Array.isArray(trips)) trips = [];
+		try {
+			if (storedUser && storedUser.id && storedUser.id !== 'guest') {
+				const hostname = window.location.hostname || 'localhost';
+				const response = await fetch(`http://${hostname}:5000/api/trips/user/${storedUser.id}`);
+				const result = await response.json();
+				if (response.ok && result.success) {
+					trips = result.trips;
+				}
+			}
+		} catch (err) {
+			console.error('Failed to fetch trips:', err);
+		}
 
-		const upcoming = trips.filter((t) => t && t.status === 'upcoming' && t.location && t.date);
-		const past = trips.filter((t) => t && t.status === 'past' && t.location && t.date);
+		const today = new Date();
+		today.setHours(0,0,0,0);
+
+		// Transform and categorize trips
+		const formattedTrips = trips.map(t => {
+			const start = new Date(t.startDate);
+			const end = new Date(t.endDate);
+			const isPast = end < today;
+			
+			// Format date: Dec 15 - Dec 20, 2026
+			const startFmt = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+			const endFmt = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+			
+			return {
+				location: t.tripName || t.destination,
+				date: `${startFmt} – ${endFmt}`,
+				status: isPast ? 'past' : 'upcoming'
+			};
+		});
+
+		const upcoming = formattedTrips.filter((t) => t.status === 'upcoming');
+		const past = formattedTrips.filter((t) => t.status === 'past');
 
 		const upcomingEmpty = document.querySelector('#upcoming-empty');
 		const upcomingGrid = document.querySelector('#upcoming-grid');
