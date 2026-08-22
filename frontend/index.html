@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Your GlobeTrotter dashboard: upcoming trips, quick actions, and destination ideas.">
+	<title>Dashboard | GlobeTrotter</title>
+	<link rel="stylesheet" href="css/index.css">
+	<script src="js/index.js" defer></script>
+</head>
+<body>
+	<div class="app-shell" id="app-shell">
+		<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+		<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+			<div class="sidebar-header">
+				<button class="sidebar-toggle" id="sidebar-toggle" aria-label="Collapse navigation" aria-expanded="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				</button>
+				<a class="sidebar-brand" href="index.html" aria-label="GlobeTrotter home">
+					<span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+					<span class="brand-name">Globe<span>Trotter</span></span>
+				</a>
+			</div>
+
+			<nav class="sidebar-nav">
+				<ul>
+					<li><button type="button" class="nav-item is-active" data-nav="home" title="Home">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg>
+						<span class="nav-label">Home</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="create-trip" title="Create Trip">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+						<span class="nav-label">Create Trip</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="my-trips" title="My Trips">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+						<span class="nav-label">My Trips</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="itinerary" title="Itinerary Builder and Viewer">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 17l6 3 5-3V4l-5 3-6-3-5 3z"/><line x1="9" y1="17" x2="9" y2="7"/><line x1="15" y1="20" x2="15" y2="10"/></svg>
+						<span class="nav-label">Itinerary Builder</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="activity-search" title="Activity Search">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+						<span class="nav-label">Activity Search</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="community" title="Community">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15 19c.2-2.2 1.8-3.8 3.7-4.1"/></svg>
+						<span class="nav-label">Community</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="calendar" title="Calendar View">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+						<span class="nav-label">Calendar View</span>
+					</button></li>
+					<li><button type="button" class="nav-item" data-nav="profile" title="User Profile">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.7-3.4 3.6-5.5 7-5.5s6.3 2.1 7 5.5"/></svg>
+						<span class="nav-label">User Profile</span>
+					</button></li>
+				</ul>
+			</nav>
+
+			<div class="sidebar-footer">
+				<div class="sidebar-user">
+					<span class="sidebar-user-avatar" id="user-avatar" aria-hidden="true">?</span>
+					<span class="sidebar-user-meta">
+						<span class="sidebar-user-name" id="user-name">Traveler</span>
+						<span class="sidebar-user-role">Free plan</span>
+					</span>
+				</div>
+			</div>
+		</aside>
+
+		<div class="main-column">
+			<header class="topbar">
+				<button class="topbar-toggle" id="topbar-toggle" aria-label="Open navigation" aria-expanded="false">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				</button>
+				<span class="topbar-brand">Globe<span>Trotter</span></span>
+			</header>
+
+			<main class="page">
+				<section class="welcome-banner">
+					<div class="welcome-copy">
+						<p class="eyebrow">Welcome aboard</p>
+						<h1 id="welcome-heading">Hello, traveler.</h1>
+						<p>Your dashboard is ready. Start a trip and this space will fill up with everything you're planning.</p>
+					</div>
+					<div class="welcome-actions">
+						<button type="button" class="primary-button" data-nav="create-trip">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+							Plan New Trip
+						</button>
+						<button type="button" class="ghost-button" data-nav="activity-search">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+							Browse Activities
+						</button>
+					</div>
+				</section>
+
+				<section class="quick-actions" aria-label="Quick actions">
+					<button type="button" class="quick-action" data-nav="create-trip">
+						<span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+						<span><span class="quick-action-label">Plan New Trip</span><br><span class="quick-action-sub">Start from a blank itinerary</span></span>
+					</button>
+					<button type="button" class="quick-action" data-nav="itinerary">
+						<span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 17l6 3 5-3V4l-5 3-6-3-5 3z"/><line x1="9" y1="17" x2="9" y2="7"/><line x1="15" y1="20" x2="15" y2="10"/></svg></span>
+						<span><span class="quick-action-label">Itinerary Builder</span><br><span class="quick-action-sub">Map out days and stops</span></span>
+					</button>
+					<button type="button" class="quick-action" data-nav="activity-search">
+						<span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg></span>
+						<span><span class="quick-action-label">Find Activities</span><br><span class="quick-action-sub">Search things to do</span></span>
+					</button>
+					<button type="button" class="quick-action" data-nav="calendar">
+						<span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/></svg></span>
+						<span><span class="quick-action-label">Calendar View</span><br><span class="quick-action-sub">See dates at a glance</span></span>
+					</button>
+				</section>
+
+				<section class="dash-section" aria-labelledby="trips-heading">
+					<div class="dash-section-head">
+						<div>
+							<h2 id="trips-heading">Your trips</h2>
+							<p>Trips you create will show up here.</p>
+						</div>
+						<button type="button" class="section-link" data-nav="my-trips">View all trips</button>
+					</div>
+					<div class="empty-state">
+						<div class="empty-state-route" aria-hidden="true"></div>
+						<span class="empty-state-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 17l6 3 5-3V4l-5 3-6-3-5 3z"/><line x1="9" y1="17" x2="9" y2="7"/><line x1="15" y1="20" x2="15" y2="10"/></svg>
+						</span>
+						<h3>No trips yet</h3>
+						<p>You haven't planned a trip. Once you do, it'll appear here with its dates, stops, and progress.</p>
+						<button type="button" class="primary-button" data-nav="create-trip">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+							Plan Your First Trip
+						</button>
+					</div>
+				</section>
+
+				<section class="dash-section" aria-labelledby="destinations-heading">
+					<div class="dash-section-head">
+						<div>
+							<h2 id="destinations-heading">Popular destinations</h2>
+							<p>Ideas to help you pick where to go next.</p>
+						</div>
+					</div>
+					<div class="destination-grid" id="destination-grid"></div>
+				</section>
+
+				<section class="dash-section" aria-labelledby="budget-heading">
+					<div class="dash-section-head">
+						<div>
+							<h2 id="budget-heading">Budget highlights</h2>
+							<p>A running view of trip spending, once you have a trip to track.</p>
+						</div>
+					</div>
+					<div class="budget-grid">
+						<div class="budget-card">
+							<div class="budget-card-label">Active trip budget</div>
+							<div class="budget-card-value">&mdash;</div>
+							<div class="budget-card-note">No trip in progress</div>
+						</div>
+						<div class="budget-card">
+							<div class="budget-card-label">Logged this year</div>
+							<div class="budget-card-value">$0</div>
+							<div class="budget-card-note">Spending appears once you add trip costs</div>
+						</div>
+						<div class="budget-card">
+							<div class="budget-card-label">Upcoming payments</div>
+							<div class="budget-card-value">&mdash;</div>
+							<div class="budget-card-note">Nothing due yet</div>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<div class="site-footer-inner">
+					<div class="footer-brand">
+						<div class="brand-name">Globe<span>Trotter</span></div>
+						<p>One calm command center for every route, milestone, and destination that matters.</p>
+					</div>
+					<div class="footer-col">
+						<h4>Product</h4>
+						<ul>
+							<li><button type="button" data-nav="create-trip">Create Trip</button></li>
+							<li><button type="button" data-nav="itinerary">Itinerary Builder</button></li>
+							<li><button type="button" data-nav="community">Community</button></li>
+						</ul>
+					</div>
+					<div class="footer-col">
+						<h4>Support</h4>
+						<ul>
+							<li><a href="mailto:support@globetrotter.example">support@globetrotter.example</a></li>
+							<li><a href="tel:+18005551234">+1 (800) 555-1234</a></li>
+							<li><button type="button" data-toast="Help center is on the way.">Help Center</button></li>
+						</ul>
+					</div>
+					<div class="footer-col">
+						<h4>Company</h4>
+						<ul>
+							<li><button type="button" data-toast="About page is on the way.">About Us</button></li>
+							<li><button type="button" data-toast="Privacy policy is on the way.">Privacy Policy</button></li>
+							<li><button type="button" data-toast="Terms page is on the way.">Terms of Service</button></li>
+						</ul>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<span>&copy; 2026 GlobeTrotter</span>
+					<span>Built for the journey ahead.</span>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
