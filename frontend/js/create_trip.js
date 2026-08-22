@@ -20,6 +20,30 @@ const places = [
 ];
 const selectedPlaces = new Set();
 
+const appShell = document.querySelector('#app-shell');
+const sidebarToggle = document.querySelector('#sidebar-toggle');
+const topbarToggle = document.querySelector('#topbar-toggle');
+const sidebarScrim = document.querySelector('#sidebar-scrim');
+
+function setSidebarCollapsed(isCollapsed) {
+	appShell.classList.toggle('is-collapsed', isCollapsed);
+	sidebarToggle.setAttribute('aria-expanded', String(!isCollapsed));
+	sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expand navigation' : 'Collapse navigation');
+}
+
+function closeMobileNav() {
+	appShell.classList.remove('nav-open');
+	topbarToggle.setAttribute('aria-expanded', 'false');
+}
+
+sidebarToggle.addEventListener('click', () => setSidebarCollapsed(!appShell.classList.contains('is-collapsed')));
+topbarToggle.addEventListener('click', () => {
+	const isOpen = appShell.classList.toggle('nav-open');
+	topbarToggle.setAttribute('aria-expanded', String(isOpen));
+});
+sidebarScrim.addEventListener('click', closeMobileNav);
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobileNav(); });
+
 function formatMoney(value) { return `₹${Number(value).toLocaleString('en-IN')}`; }
 function showError(id, message) { const input = document.querySelector(`#${id}`); const error = document.querySelector(`[data-error-for="${id}"]`); if (input) input.setAttribute('aria-invalid', 'true'); if (error) error.textContent = message; }
 function clearErrors() { form.querySelectorAll('[aria-invalid="true"]').forEach((input) => input.removeAttribute('aria-invalid')); form.querySelectorAll('.field-error').forEach((error) => { error.textContent = ''; }); }
