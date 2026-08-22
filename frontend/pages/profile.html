@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="View and edit your GlobeTrotter profile, and see your upcoming and past trips.">
+	<title>Profile | GlobeTrotter</title>
+	<link rel="stylesheet" href="../css/index.css">
+	<link rel="stylesheet" href="../css/profile.css">
+	<script src="../js/profile.js" defer></script>
+</head>
+<body>
+	<div class="app-shell" id="app-shell">
+		<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+		<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+			<div class="sidebar-header">
+				<button class="sidebar-toggle" id="sidebar-toggle" aria-label="Collapse navigation" aria-expanded="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				</button>
+				<a class="sidebar-brand" href="index.html" aria-label="GlobeTrotter home">
+					<span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+					<span class="brand-name">Globe<span>Trotter</span></span>
+				</a>
+			</div>
+			<nav class="sidebar-nav">
+				<ul>
+					<li><a class="nav-item" href="index.html" title="Home">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg>
+						<span class="nav-label">Home</span>
+					</a></li>
+					<li><a class="nav-item" href="pages/create_trip.html" title="Create Trip">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+						<span class="nav-label">Create Trip</span>
+					</a></li>
+					<li><a class="nav-item" href="pages/my-trips.html" title="My Trips">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+						<span class="nav-label">My Trips</span>
+					</a></li>
+					<li><a class="nav-item" href="pages/itinerary_builder.html" title="Itinerary Builder and Viewer">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 17l6 3 5-3V4l-5 3-6-3-5 3z"/><line x1="9" y1="17" x2="9" y2="7"/><line x1="15" y1="20" x2="15" y2="10"/></svg>
+						<span class="nav-label">Itinerary Builder</span>
+					</a></li>
+					<li><a class="nav-item" href="pages/activity-search.html" title="Activity Search">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+						<span class="nav-label">Activity Search</span>
+					</a></li>
+					<li><a class="nav-item" href="pages/community.html" title="Community">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15 19c.2-2.2 1.8-3.8 3.7-4.1"/></svg>
+						<span class="nav-label">Community</span>
+					</a></li>
+					<li><a class="nav-item" href="pages/calendar.html" title="Calendar View">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+						<span class="nav-label">Calendar View</span>
+					</a></li>
+					<li><a class="nav-item is-active" href="profile.html" title="User Profile">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.7-3.4 3.6-5.5 7-5.5s6.3 2.1 7 5.5"/></svg>
+						<span class="nav-label">User Profile</span>
+					</a></li>
+				</ul>
+			</nav>
+			<div class="sidebar-footer">
+				<div class="sidebar-user">
+					<span class="sidebar-user-avatar" id="user-avatar" aria-hidden="true">?</span>
+					<span class="sidebar-user-meta">
+						<span class="sidebar-user-name" id="user-name">Traveler</span>
+						<span class="sidebar-user-role">Free plan</span>
+					</span>
+				</div>
+			</div>
+		</aside>
+
+		<div class="main-column">
+			<header class="topbar">
+				<button class="topbar-toggle" id="topbar-toggle" aria-label="Open navigation" aria-expanded="false">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				</button>
+				<span class="topbar-brand">Globe<span>Trotter</span></span>
+			</header>
+
+			<main class="page">
+				<section class="profile-hero">
+					<div class="profile-hero-identity">
+						<span class="profile-avatar" id="profile-avatar" aria-hidden="true">?</span>
+						<div class="profile-hero-copy">
+							<p class="eyebrow">Your profile</p>
+							<h1 id="profile-name">Traveler</h1>
+							<p id="profile-username">@username</p>
+						</div>
+					</div>
+					<div class="profile-hero-actions">
+						<button type="button" class="ghost-button" data-action="edit">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2 2 0 0 0 0-2.83l-1.17-1.17a2 2 0 0 0-2.83 0L4 16v4z"/></svg>
+							Edit details
+						</button>
+					</div>
+				</section>
+
+				<section class="dash-section" aria-labelledby="details-heading">
+					<div class="dash-section-head">
+						<div>
+							<h2 id="details-heading">Account details</h2>
+							<p>This is what other travelers and your bookings use to identify you.</p>
+						</div>
+					</div>
+
+					<form class="details-card" id="details-form" data-mode="view" novalidate>
+						<div class="details-grid">
+							<div class="detail-field">
+								<label for="field-first-name">First Name</label>
+								<span class="detail-value" data-value-for="firstName">&mdash;</span>
+								<input class="detail-input" type="text" id="field-first-name" name="firstName" autocomplete="given-name">
+								<span class="detail-error" data-error-for="firstName"></span>
+							</div>
+							<div class="detail-field">
+								<label for="field-last-name">Last Name</label>
+								<span class="detail-value" data-value-for="lastName">&mdash;</span>
+								<input class="detail-input" type="text" id="field-last-name" name="lastName" autocomplete="family-name">
+								<span class="detail-error" data-error-for="lastName"></span>
+							</div>
+							<div class="detail-field">
+								<label for="field-username">Username</label>
+								<span class="detail-value" data-value-for="username">&mdash;</span>
+								<input class="detail-input" type="text" id="field-username" name="username" autocomplete="username">
+								<span class="detail-error" data-error-for="username"></span>
+							</div>
+							<div class="detail-field">
+								<label for="field-email">Gmail</label>
+								<span class="detail-value" data-value-for="email">&mdash;</span>
+								<input class="detail-input" type="email" id="field-email" name="email" autocomplete="email">
+								<span class="detail-error" data-error-for="email"></span>
+							</div>
+							<div class="detail-field">
+								<label for="field-phone">Phone Number</label>
+								<span class="detail-value" data-value-for="phone">&mdash;</span>
+								<input class="detail-input" type="tel" id="field-phone" name="phone" autocomplete="tel">
+								<span class="detail-error" data-error-for="phone"></span>
+							</div>
+							<div class="detail-field">
+								<label for="field-city">City</label>
+								<span class="detail-value" data-value-for="city">&mdash;</span>
+								<input class="detail-input" type="text" id="field-city" name="city" autocomplete="address-level2">
+								<span class="detail-error" data-error-for="city"></span>
+							</div>
+							<div class="detail-field">
+								<label for="field-country">Country</label>
+								<span class="detail-value" data-value-for="country">&mdash;</span>
+								<input class="detail-input" type="text" id="field-country" name="country" autocomplete="country-name">
+								<span class="detail-error" data-error-for="country"></span>
+							</div>
+						</div>
+						<div class="details-card-actions">
+							<button type="button" class="small-button" data-role="edit" data-action="edit">Edit details</button>
+							<button type="button" class="small-button is-quiet" data-role="cancel">Cancel</button>
+							<button type="submit" class="small-button" data-role="save">Save changes</button>
+						</div>
+					</form>
+				</section>
+
+				<section class="dash-section" aria-labelledby="trips-heading">
+					<div class="dash-section-head">
+						<div>
+							<h2 id="trips-heading">Your trips</h2>
+							<p>Preplanned and previous trips, once you have some.</p>
+						</div>
+						<div class="trip-tabs" role="tablist" aria-label="Trip lists">
+							<button type="button" class="trip-tab is-active" id="tab-upcoming" role="tab" aria-selected="true" aria-controls="panel-upcoming" data-tab="upcoming">Preplanned</button>
+							<button type="button" class="trip-tab" id="tab-past" role="tab" aria-selected="false" aria-controls="panel-past" data-tab="past">Previous</button>
+						</div>
+					</div>
+
+					<div class="trip-panel" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming">
+						<div class="empty-state" id="upcoming-empty">
+							<div class="empty-state-route" aria-hidden="true"></div>
+							<span class="empty-state-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+							</span>
+							<h3>Nothing planned yet</h3>
+							<p>Trips you plan will show up here with their destination and dates.</p>
+							<a class="primary-button" href="create_trip.html">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+								Plan a Trip
+							</a>
+						</div>
+						<div class="trip-grid" id="upcoming-grid" hidden></div>
+					</div>
+
+					<div class="trip-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past" hidden>
+						<div class="empty-state" id="past-empty">
+							<div class="empty-state-route" aria-hidden="true"></div>
+							<span class="empty-state-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg>
+							</span>
+							<h3>No previous trips</h3>
+							<p>Trips you've completed will be listed here with where you went and when.</p>
+						</div>
+						<div class="trip-grid" id="past-grid" hidden></div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<div class="site-footer-inner">
+					<div class="footer-brand">
+						<div class="brand-name">Globe<span>Trotter</span></div>
+						<p>One calm command center for every route, milestone, and destination that matters.</p>
+					</div>
+					<div class="footer-col">
+						<h4>Product</h4>
+						<ul>
+							<li><a href="pages/create_trip.html">Create Trip</a></li>
+							<li><a href="pages/itinerary_builder.html">Itinerary Builder</a></li>
+							<li><a href="pages/community.html">Community</a></li>
+						</ul>
+					</div>
+					<div class="footer-col">
+						<h4>Support</h4>
+						<ul>
+							<li><a href="mailto:support@globetrotter.example">support@globetrotter.example</a></li>
+							<li><a href="tel:+18005551234">+1 (800) 555-1234</a></li>
+							<li><button type="button" data-toast="Help center is on the way.">Help Center</button></li>
+						</ul>
+					</div>
+					<div class="footer-col">
+						<h4>Company</h4>
+						<ul>
+							<li><button type="button" data-toast="About page is on the way.">About Us</button></li>
+							<li><button type="button" data-toast="Privacy policy is on the way.">Privacy Policy</button></li>
+							<li><button type="button" data-toast="Terms page is on the way.">Terms of Service</button></li>
+						</ul>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<span>&copy; 2026 GlobeTrotter</span>
+					<span>Built for the journey ahead.</span>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
