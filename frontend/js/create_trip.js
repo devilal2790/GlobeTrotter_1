@@ -74,5 +74,65 @@ coverInput.addEventListener('change', () => { const [file] = coverInput.files; i
 ['dragleave', 'drop'].forEach((eventName) => uploadZone.addEventListener(eventName, (event) => { event.preventDefault(); uploadZone.classList.remove('is-dragging'); }));
 uploadZone.addEventListener('drop', (event) => { const [file] = event.dataTransfer.files; if (file && file.type.startsWith('image/')) { const transfer = new DataTransfer(); transfer.items.add(file); coverInput.files = transfer.files; showCover(file); } });
 function showCover(file) { const preview = document.querySelector('#coverPreview'); preview.src = URL.createObjectURL(file); preview.hidden = false; }
-form.addEventListener('submit', (event) => { event.preventDefault(); if (!validateForm()) { formMessage.textContent = 'Complete the highlighted fields before creating your trip.'; formMessage.className = 'form-message error'; formMessage.hidden = false; document.querySelector('[aria-invalid="true"]')?.focus(); return; } const dateValues = getDateValues(); const tripData = { trip_name: document.querySelector('#trip_name').value.trim(), destination_id: destinationInput.value.trim(), start_date: startDate.value, end_date: endDate.value, duration: durationInput.value, budget: Number(budgetInput.value), travel_style: document.querySelector('#travel_style').value, interests: [...document.querySelectorAll('.interest-list .selected')].map((chip) => chip.dataset.value), description: document.querySelector('#description').value.trim(), cover_image: coverInput.files[0] || null }; console.log('Trip Data Ready:', tripData); formMessage.textContent = `Your ${dateValues.days}-day trip is ready to connect to the GlobeTrotter backend.`; formMessage.className = 'form-message'; formMessage.hidden = false; formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+form.addEventListener('submit', async (event) => {
+	event.preventDefault();
+	if (!validateForm()) {
+		formMessage.textContent = 'Complete the highlighted fields before creating your trip.';
+		formMessage.className = 'form-message error';
+		formMessage.hidden = false;
+		document.querySelector('[aria-invalid="true"]')?.focus();
+		return;
+	}
+	
+	const userRaw = window.localStorage.getItem('gt_user');
+	if (!userRaw) {
+		formMessage.textContent = 'You must be logged in to create a trip.';
+		formMessage.className = 'form-message error';
+		formMessage.hidden = false;
+		return;
+	}
+	const user = JSON.parse(userRaw);
+
+	const tripData = {
+		userId: user.id,
+		userName: `${user.firstName} ${user.lastName}`.trim(),
+		tripName: document.querySelector('#trip_name').value.trim(),
+		destination: destinationInput.value.trim(),
+		members: 1, // Defaulting to 1 as there's no member field in this form yet
+		startDate: startDate.value,
+		endDate: endDate.value,
+		cost: Number(budgetInput.value)
+	};
+
+	try {
+		formMessage.textContent = 'Saving your trip...';
+		formMessage.className = 'form-message info';
+		formMessage.hidden = false;
+
+		const hostname = window.location.hostname || 'localhost';
+		const response = await fetch(`http://${hostname}:5000/api/trips`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(tripData)
+		});
+
+		const result = await response.json();
+
+		if (!response.ok || !result.success) {
+			throw new Error(result.message || 'Unable to save trip.');
+		}
+
+		formMessage.textContent = 'Trip created successfully! Redirecting...';
+		formMessage.className = 'form-message success';
+		
+		setTimeout(() => {
+			window.location.href = '../index.html';
+		}, 1500);
+
+	} catch (error) {
+		console.error('Error saving trip:', error);
+		formMessage.textContent = error.message || 'An error occurred while connecting to the server.';
+		formMessage.className = 'form-message error';
+	}
+});
 renderPlaces(); updateBudget();
