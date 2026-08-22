@@ -129,23 +129,47 @@
 		};
 	}
 
-	function loadState() {
-		try {
-			const raw = window.localStorage.getItem(STORAGE_KEY);
-			if (raw) {
-				const data = JSON.parse(raw);
-				data.meta.currency = '₹';
-				return { data, isDemo: false };
-			}
-		} catch (err) { /* fall through to empty state */ }
-		return { data: seedDemoState(), isDemo: false };
-	}
-
-	let { data: state, isDemo } = loadState();
-	let activeDayId = state.days[0] ? state.days[0].id : null;
+	let state = { meta: seedDemoState().meta, days: [] };
+	let isDemo = false;
+	let activeDayId = null;
 	let activeFilter = 'all';
 	let editingStopId = null;
 	let dragStopId = null;
+
+	async function loadStateAndFetch() {
+		let localState = seedDemoState();
+		try {
+			const raw = window.localStorage.getItem(STORAGE_KEY);
+			if (raw) {
+				localState = JSON.parse(raw);
+				localState.meta.currency = '₹';
+			}
+		} catch (err) {}
+
+		// Override meta with database data if available
+		try {
+			if (storedUser && storedUser.id && storedUser.id !== 'guest') {
+				const hostname = window.location.hostname || 'localhost';
+				const response = await fetch(`http://${hostname}:5000/api/trips/user/${storedUser.id}`);
+				const result = await response.json();
+				if (response.ok && result.success && result.trips.length > 0) {
+					// Grab the most recent trip
+					const trip = result.trips[result.trips.length - 1];
+					localState.meta.destination = trip.tripName || trip.destination;
+					localState.meta.startDate = trip.startDate ? trip.startDate.split('T')[0] : '';
+					localState.meta.endDate = trip.endDate ? trip.endDate.split('T')[0] : '';
+					localState.meta.budget = trip.cost || 0;
+					localState.meta.currency = '₹';
+				}
+			}
+		} catch (err) {
+			console.error('Failed to fetch DB trips:', err);
+		}
+		
+		state = localState;
+		activeDayId = state.days[0] ? state.days[0].id : null;
+		renderAll();
+	}
 
 	function saveState() {
 		try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { /* storage unavailable */ }
@@ -636,5 +660,5 @@
 		renderSuggestions(stats);
 	}
 
-	renderAll();
+	loadStateAndFetch();
 })();
