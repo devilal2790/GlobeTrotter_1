@@ -6,6 +6,7 @@ const loginForm = document.querySelector('#login-form');
 const registrationForm = document.querySelector('#registration-form');
 
 const LOGIN_REDIRECT = '../index.html';
+const API_BASE_URL = 'http://localhost:5000/api';
 
 function showView(viewName) {
 	loginView.hidden = viewName !== 'login';
@@ -46,7 +47,7 @@ function validateLoginForm() {
 	const password = document.querySelector('#login-password');
 
 	if (!identity.value.trim()) {
-		showError(identity.id, 'Enter your username or Gmail.');
+		showError(identity.id, 'Enter your email address.');
 		isValid = false;
 	}
 	if (!password.value) {
@@ -63,7 +64,6 @@ function validateRegistrationForm() {
 	const fields = [
 		['first-name', 'firstName', 'Enter your first name.'],
 		['last-name', 'lastName', 'Enter your last name.'],
-		['username', 'username', 'Enter a username.'],
 		['city', 'city', 'Enter your city.'],
 		['country', 'country', 'Enter your country.']
 	];
@@ -94,15 +94,59 @@ function validateRegistrationForm() {
 	return isValid;
 }
 
-function handleLogin() {
+async function handleLogin() {
 	if (!validateLoginForm()) return;
-	showMessage('Login is ready for backend authentication. Connect your API before enabling account access.');
-	// The future authenticated response can redirect with: window.location.href = LOGIN_REDIRECT;
+	const formData = new FormData(loginForm);
+	const identity = formData.get('identity').trim();
+
+	try {
+		showMessage('Signing you in...', 'info');
+		const response = await fetch(`${API_BASE_URL}/login`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				email: identity,
+				password: formData.get('password')
+			})
+		});
+		const result = await response.json();
+
+		if (!response.ok || !result.success) {
+			throw new Error(result.message || 'Unable to sign in.');
+		}
+
+		window.localStorage.setItem('gt_user', JSON.stringify(result.user));
+		window.localStorage.setItem('gt_display_name', `${result.user.firstName} ${result.user.lastName}`);
+		window.location.href = LOGIN_REDIRECT;
+	} catch (error) {
+		showMessage(error.message || 'Unable to connect to the server.', 'error');
+	}
 }
 
-function handleRegistration() {
+async function handleRegistration() {
 	if (!validateRegistrationForm()) return;
-	showView('success');
+	const formData = new FormData(registrationForm);
+	const payload = Object.fromEntries(formData.entries());
+	delete payload.confirmPassword;
+
+	try {
+		showMessage('Creating your profile...', 'info');
+		const response = await fetch(`${API_BASE_URL}/signup`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload)
+		});
+		const result = await response.json();
+
+		if (!response.ok || !result.success) {
+			const detailedMsg = result.error ? `${result.message} (${result.error})` : result.message;
+			throw new Error(detailedMsg || 'Unable to create your account.');
+		}
+
+		showView('success');
+	} catch (error) {
+		showMessage(error.message || 'Unable to connect to the server.', 'error');
+	}
 }
 
 function togglePasswordVisibility(event) {

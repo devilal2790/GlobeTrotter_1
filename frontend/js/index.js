@@ -9,6 +9,18 @@
 	const userNameEl = document.querySelector('#user-name');
 	const userAvatarEl = document.querySelector('#user-avatar');
 	const destinationGrid = document.querySelector('#destination-grid');
+	const API_BASE_URL = 'http://localhost:5000/api';
+	let storedUser = null;
+	try {
+		storedUser = JSON.parse(window.localStorage.getItem('gt_user') || 'null');
+	} catch (err) {
+		storedUser = null;
+	}
+
+	if (!storedUser || !storedUser.id) {
+		window.location.href = 'pages/login.html';
+		return;
+	}
 
 	const COLLAPSE_KEY = 'gt_sidebar_collapsed';
 	let toastTimer = null;
@@ -86,9 +98,27 @@
 	});
 
 	/* ---------------- Greeting ---------------- */
-	function initGreeting() {
-		let storedName = '';
-		try { storedName = window.localStorage.getItem('gt_display_name') || ''; } catch (err) { storedName = ''; }
+	async function initGreeting() {
+		try {
+			const response = await fetch(`${API_BASE_URL}/users/${storedUser.id}`);
+			const result = await response.json();
+			if (!response.ok || !result.success) {
+				throw new Error(result.message || 'Unable to fetch your profile.');
+			}
+
+			storedUser = result.user;
+			window.localStorage.setItem('gt_user', JSON.stringify(storedUser));
+			window.localStorage.setItem('gt_display_name', `${storedUser.firstName} ${storedUser.lastName}`);
+		} catch (error) {
+			if (error.message === 'User not found.') {
+				window.localStorage.removeItem('gt_user');
+				window.localStorage.removeItem('gt_display_name');
+				window.location.href = 'pages/login.html';
+				return;
+			}
+		}
+
+		const storedName = `${storedUser.firstName} ${storedUser.lastName}`.trim();
 		const heading = document.querySelector('#welcome-heading');
 		if (storedName) {
 			heading.textContent = `Hello, ${storedName}.`;

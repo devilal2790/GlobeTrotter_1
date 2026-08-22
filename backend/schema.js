@@ -22,8 +22,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, 'Password is required'],
-      unique: true,
-      minlength: 6
+      minlength: 8
     },
     phone: {
       type: String,
@@ -33,11 +32,13 @@ const userSchema = new mongoose.Schema(
     },
     city: {
       type: String,
+      required: [true, 'City is required'],
       trim: true,
       default: ''
     },
     country: {
       type: String,
+      required: [true, 'Country is required'],
       trim: true,
       default: ''
     },

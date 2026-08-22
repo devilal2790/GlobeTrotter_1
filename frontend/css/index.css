@@ -26,7 +26,8 @@ a { color: inherit; }
 .app-shell { display: flex; min-height: 100vh; }
 
 /* ---------- Sidebar ---------- */
-.sidebar {
+.sidebar 
+{
 	position: sticky; top: 0; z-index: 20;
 	display: flex; flex-direction: column;
 	width: var(--sidebar-w);
