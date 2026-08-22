@@ -87,3 +87,30 @@
 	.details-card-actions { justify-content: stretch; }
 	.details-card-actions button { flex: 1 1 auto; }
 }
+
+.profile-logout {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 auto 24px;
+    width: min(100% - 40px, 1180px);
+}
+
+.logout-button {
+    min-height: 42px;
+    padding: 0 20px;
+    color: #0c283b;
+    background: #f4be80;
+    border: 0;
+    border-radius: 6px;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.logout-button:hover {
+    background: #f0a965;
+    transform: translateY(-1px);
+}

@@ -291,6 +291,13 @@
 		}
 	}
 
+	const logoutButton = document.querySelector('#logout-btn');
+
+	logoutButton.addEventListener('click', () => {
+		window.localStorage.removeItem('gt_user');
+		window.location.href = 'login.html';
+	});
+
 	restoreCollapsedState();
 	renderSidebarIdentity();
 	renderHero();
