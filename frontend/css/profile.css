@@ -1,0 +1,89 @@
+/* profile.css — page-specific styles. Loaded after index.css, which supplies
+   :root tokens, the sidebar/topbar/footer/toast shell, and shared
+   .primary-button / .ghost-button / .empty-state / .dash-section classes. */
+
+/* ---------- Profile hero ---------- */
+.profile-hero {
+	position: relative; overflow: hidden;
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+	margin-bottom: 34px; padding: 32px clamp(24px,4vw,44px);
+	color: #f5fbf7; background: linear-gradient(150deg, #0b5960 0%, #075d5c 55%, #0c283b 100%);
+	border-radius: 14px;
+}
+.profile-hero::after {
+	position: absolute; top: -34%; right: -6%; width: 240px; height: 240px;
+	border: 1px solid rgba(244,190,128,.35); border-radius: 48% 52% 44% 56%;
+	box-shadow: 0 0 0 22px rgba(244,190,128,.05), 0 0 0 46px rgba(244,190,128,.04);
+	content: ""; transform: rotate(18deg);
+}
+.profile-hero-identity { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; min-width: 0; }
+.profile-avatar {
+	display: grid; flex: 0 0 auto; width: 64px; height: 64px; place-items: center;
+	color: #0c283b; background: #b6ddd2; border: 3px solid rgba(255,255,255,.3); border-radius: 50%;
+	font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700;
+}
+.profile-hero-copy { min-width: 0; }
+.profile-hero-copy .eyebrow { margin: 0 0 8px; color: var(--coral); font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.profile-hero-copy h1 { margin: 0 0 6px; overflow: hidden; font-family: Georgia, serif; font-size: clamp(1.5rem,2.6vw,2rem); font-weight: 400; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+.profile-hero-copy p { margin: 0; color: #c8ddda; font-size: .85rem; }
+.profile-hero-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Details card ---------- */
+.details-card { position: relative; padding: clamp(22px,4vw,32px); background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 22px 28px; }
+.detail-field label { display: block; margin-bottom: 7px; color: #466067; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.detail-value { min-height: 26px; padding-bottom: 6px; border-bottom: 1px solid transparent; font-size: .95rem; }
+.detail-value.is-empty { color: #a9b4b3; font-style: italic; }
+.detail-input {
+	width: 100%; min-height: 34px; padding: 4px 0; color: var(--ink); background: transparent;
+	border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: 0;
+	font-size: .95rem; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.detail-input:focus { border-color: var(--teal); box-shadow: 0 2px 0 var(--teal); }
+.detail-input[aria-invalid="true"] { border-color: var(--error); }
+.detail-error { display: block; min-height: 16px; padding-top: 4px; color: var(--error); font-size: .68rem; }
+.details-card[data-mode="view"] .detail-input,
+.details-card[data-mode="view"] .detail-error { display: none; }
+.details-card[data-mode="edit"] .detail-value { display: none; }
+
+.details-card-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 26px; }
+.details-card[data-mode="view"] .details-card-actions [data-role="save"],
+.details-card[data-mode="view"] .details-card-actions [data-role="cancel"] { display: none; }
+.details-card[data-mode="edit"] .details-card-actions [data-role="edit"] { display: none; }
+
+.small-button {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px;
+	color: var(--teal); background: #e9f5f1; border: 0; border-radius: 6px;
+	font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+	transition: background .2s ease;
+}
+.small-button:hover { background: #d8ede7; }
+.small-button.is-quiet { color: var(--muted); background: transparent; border: 1px solid var(--line); }
+.small-button.is-quiet:hover { color: var(--ink); background: #f4f3ef; }
+.small-button svg { width: 14px; height: 14px; }
+
+/* ---------- Trip tabs ---------- */
+.trip-tabs { display: inline-flex; gap: 4px; padding: 4px; background: #f0f0eb; border-radius: 9px; }
+.trip-tab { padding: 9px 16px; color: var(--muted); background: transparent; border: 0; border-radius: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; transition: background .18s ease, color .18s ease; }
+.trip-tab.is-active { color: var(--ink); background: #fff; box-shadow: 0 1px 3px rgba(16,43,53,.12); }
+.trip-tab:hover:not(.is-active) { color: var(--ink); }
+
+.trip-panel[hidden] { display: none; }
+
+.trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; }
+.trip-card { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: box-shadow .2s ease, transform .2s ease; }
+.trip-card:hover { box-shadow: 0 12px 26px -20px rgba(8,42,45,.45); transform: translateY(-2px); }
+.trip-card-icon { display: grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; color: var(--teal); background: #e9f5f1; border-radius: 8px; }
+.trip-card-icon svg { width: 18px; height: 18px; }
+.trip-card-body h3 { margin: 0 0 3px; font-family: Georgia, serif; font-size: 1rem; font-weight: 400; }
+.trip-card-body p { margin: 0; color: var(--muted); font-size: .78rem; }
+.trip-card.is-past .trip-card-icon { color: var(--muted); background: #f0f0eb; }
+.trip-card-status { margin-left: auto; padding: 3px 9px; border-radius: 20px; font-size: .6rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.trip-card.is-upcoming .trip-card-status { color: #0c283b; background: #f4be80; }
+.trip-card.is-past .trip-card-status { color: var(--muted); background: #e7ebe8; }
+
+@media (max-width: 520px) {
+	.profile-hero { flex-direction: column; align-items: flex-start; }
+	.details-card-actions { justify-content: stretch; }
+	.details-card-actions button { flex: 1 1 auto; }
+}
