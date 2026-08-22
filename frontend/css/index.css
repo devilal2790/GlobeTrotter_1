@@ -65,8 +65,13 @@ a { color: inherit; }
 	display: flex; align-items: center; gap: 14px; width: 100%; padding: 11px 12px;
 	color: #cfe4e0; background: transparent; border: 0; border-radius: 8px;
 	font-size: .84rem; font-weight: 600; letter-spacing: .01em; text-align: left;
+	text-decoration: none;
 	transition: background .18s ease, color .18s ease;
 }
+.nav-item:hover,
+.nav-item:focus,
+.nav-item:active,
+.nav-item:visited { text-decoration: none; }
 .nav-item svg { flex: 0 0 auto; width: 19px; height: 19px; }
 .nav-item .nav-label { overflow: hidden; white-space: nowrap; }
 .nav-item:hover { color: #fff; background: rgba(255,255,255,.08); }
